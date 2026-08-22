@@ -13,10 +13,14 @@ windows.debug.x86_32 = "./windows/libOIP-COMMS.windows.template_debug.x86_32.dll
 windows.release.x86_32 = "./windows/libOIP-COMMS.windows.template_release.x86_32.dll"
 windows.debug.x86_64 = "./windows/libOIP-COMMS.windows.template_debug.x86_64.dll"
 windows.release.x86_64 = "./windows/libOIP-COMMS.windows.template_release.x86_64.dll"
-linux.debug.x86_64 = "./linux/libOIP-COMMS.linux.template_debug.x86_64.so"
-linux.release.x86_64 = "./linux/libOIP-COMMS.linux.template_release.x86_64.so"
-linux.debug.arm64 = "./linux/libOIP-COMMS.linux.template_debug.arm64.so"
-linux.release.arm64 = "./linux/libOIP-COMMS.linux.template_release.arm64.so"
+; x86_64 and arm64 each get their own subfolder (rather than sharing
+; ./linux/ directly) because both ship a same-named libopen62541.so and
+; libplctag.so alongside the extension itself; the extension binary is
+; linked with rpath=$ORIGIN so it always finds its own arch's copies.
+linux.debug.x86_64 = "./linux/x86_64/libOIP-COMMS.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "./linux/x86_64/libOIP-COMMS.linux.template_release.x86_64.so"
+linux.debug.arm64 = "./linux/arm64/libOIP-COMMS.linux.template_debug.arm64.so"
+linux.release.arm64 = "./linux/arm64/libOIP-COMMS.linux.template_release.arm64.so"
 linux.debug.rv64 = "./linux/libOIP-COMMS.linux.template_debug.rv64.so"
 linux.release.rv64 = "./linux/libOIP-COMMS.linux.template_release.rv64.so"
 android.debug.x86_64 = "./android/libOIP-COMMS.android.template_debug.x86_64.so"
