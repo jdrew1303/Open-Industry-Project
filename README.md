@@ -31,6 +31,8 @@ Supported Communication Protocols:
 - [Communications](#communications)
   - [OPC UA Browser](#opc-ua-browser)
   - [Tag Name Format](#tag-name-format)
+- [Fault Injection](#fault-injection)
+- [OEE / Analytics](#oee--analytics)
 - [Importing Models](#importing-models)
 - [Help Wanted](#help-wanted)
 - [License](#license)
@@ -128,6 +130,22 @@ The Tag Name format depends on the protocol selected for the tag group:
 - **MQTT (`mqtt`)**: The MQTT topic this tag subscribes to and publishes on, e.g. `sensors/temp1` or `factory/line_a/state`. Wildcards (`+`, `#`) are not allowed; each tag is one specific topic. Payloads are interpreted as raw little-endian scalar bytes matching whichever `read_*`/`write_*` API is used (the producer must publish the same byte layout the consumer reads).
 
 The communication API ([OIPComms](https://github.com/Open-Industry-Project/oip-comms)) is contained within a separate GDExtension plugin. Instructions to build and update it are located in its own repository.
+
+## Fault Injection
+
+The "Fault Injection" panel, next to the "Comms" panel at the bottom of the editor, lets you force any tag in any registered tag group to a fixed value — reads of that tag return the forced value regardless of what the real device is reporting, or even whether the connection is currently up. This mirrors what tools like Factory I/O call "Always On"/"Always Off" forcing, and is meant for training and troubleshooting scenarios: force a sensor stuck so a trainee has to diagnose a "faulty sensor" without needing real hardware attached, or force a value to reproduce an edge case on demand. Writes are unaffected — forcing only overrides what gets read back.
+
+Pick a tag group from the dropdown, then toggle "Force" on any of its registered tags and set a value. A forced tag stays forced across simulation stop/start — it's a deliberately-armed test condition, not connection state — until you clear it individually or hit "Clear All Forces". The panel only lists tags that have been registered at least once, so run the simulation first if a tag group looks empty.
+
+## OEE / Analytics
+
+`OEETracker` (an autoload) tracks simplified [OEE](https://en.wikipedia.org/wiki/Overall_equipment_effectiveness) — Availability × Performance × Quality — as simulation-wide global counters, not broken down per line or station. It's a deliberate simplification meant for comparing scenarios and spotting regressions, not a certified OEE calculation; see the doc comments in `src/OEE/oee_tracker.gd` for exactly where each metric departs from the textbook formula (most notably: Availability counts every stopped second against you, since nothing here models scheduled non-production time like breaks).
+
+- **Availability** is driven automatically by `Simulation.started`/`Simulation.stopped`.
+- **Quality** and **Performance** are driven by production counts. `Despawner` calls `OEETracker.record_production()` for every part it removes, marking it a reject if the part's `is_defective` property is `true`. `Box` and `Pallet` both expose `is_defective` — set it from a quality-check station's own logic (for example, wired to a fault-injected sensor reading) to have rejects flow through to the OEE numbers with no extra plumbing.
+- **Performance** needs `ideal_cycle_time_seconds` set to your line's real target cycle time — there's no auto-detection, it defaults to a meaningless `1.0`.
+
+Drop `parts/OEEDashboard.tscn` into a level to get a live HUD (Availability/Performance/Quality/OEE plus counts and run time), with buttons to export a JSON snapshot and reset the counters. Every start/stop/production event is also logged incrementally to `user://oee_data/oee_events.csv` as it happens, independent of any manual export — useful for after-the-fact analysis across a whole session.
 
 ## Importing Models
 
