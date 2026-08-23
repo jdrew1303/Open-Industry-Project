@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/oip_comms/controls/fault_injection_tag_row.gd" id="1_row"]
+
+[node name="TagRow" type="HBoxContainer"]
+size_flags_horizontal = 3
+script = ExtResource("1_row")
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(140, 0)
+text = "TagName"
+
+[node name="ForceCheck" type="CheckBox" parent="."]
+layout_mode = 2
+text = "Force"
+
+[node name="ValueEdit" type="LineEdit" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "0"
+editable = false
+placeholder_text = "value"
+
+[node name="ClearButton" type="Button" parent="."]
+layout_mode = 2
+disabled = true
+text = "Clear"

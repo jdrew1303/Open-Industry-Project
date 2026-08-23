@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/OEE/oee_dashboard.gd" id="1_dash"]
+
+[node name="OEEDashboard" type="CanvasLayer"]
+script = ExtResource("1_dash")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 260.0
+grow_horizontal = 0
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Layout" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Panel/Margin/Layout"]
+layout_mode = 2
+text = "OEE Dashboard"
+
+[node name="OEEValue" type="Label" parent="Panel/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "0.0%"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/Margin/Layout"]
+layout_mode = 2
+
+[node name="MetricsGrid" type="GridContainer" parent="Panel/Margin/Layout"]
+layout_mode = 2
+columns = 2
+
+[node name="AvailabilityCaption" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+layout_mode = 2
+text = "Availability"
+
+[node name="AvailabilityValue" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0.0%"
+
+[node name="PerformanceCaption" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+layout_mode = 2
+text = "Performance"
+
+[node name="PerformanceValue" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0.0%"
+
+[node name="QualityCaption" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+layout_mode = 2
+text = "Quality"
+
+[node name="QualityValue" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0.0%"
+
+[node name="GoodCaption" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+layout_mode = 2
+text = "Good"
+
+[node name="GoodValue" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="RejectCaption" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+layout_mode = 2
+text = "Reject"
+
+[node name="RejectValue" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="RunTimeCaption" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+layout_mode = 2
+text = "Run time"
+
+[node name="RunTimeValue" type="Label" parent="Panel/Margin/Layout/MetricsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0s"
+
+[node name="HSeparator2" type="HSeparator" parent="Panel/Margin/Layout"]
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Margin/Layout"]
+layout_mode = 2
+
+[node name="ExportButton" type="Button" parent="Panel/Margin/Layout/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Export"
+
+[node name="ResetButton" type="Button" parent="Panel/Margin/Layout/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reset"
+
+[node name="StatusLabel" type="Label" parent="Panel/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+text = ""

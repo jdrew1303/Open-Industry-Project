@@ -29,4 +29,8 @@ func _exit_tree() -> void:
 func _body_entered(node: Node) -> void:
 	var _parent := node.get_parent()
 	if _parent.has_method("selected") and _parent.get("instanced"):
+		# is_defective is duck-typed off the despawned node, same as
+		# instanced/selected above -- absent (null) on anything that
+		# doesn't declare it, which reads as "not defective".
+		OEETracker.record_production(bool(_parent.get("is_defective")))
 		_parent.queue_free()

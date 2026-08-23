@@ -32,6 +32,12 @@ var instanced: bool = false
 var _paused: bool = false
 var _enable_initial_transform: bool = false
 
+## Read by Despawner when this pallet is removed, to count it as a quality
+## reject instead of a good unit in OEETracker. Not exported -- meant to be
+## set from a quality-check station's own script (e.g. off a fault-injected
+## sensor reading), not authored per-instance in the editor.
+var is_defective: bool = false
+
 @onready var _rigid_body: RigidBody3D = $RigidBody3D
 @onready var _mesh_instance_3d: MeshInstance3D = $RigidBody3D/WoodPallet
 
